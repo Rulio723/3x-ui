@@ -1599,7 +1599,11 @@ func (s *XrayService) restartXrayFrom(isForce bool, origin, trigger XrayOrigin, 
 		}
 		// A config the core cannot bind never replaces one that works: its failed
 		// start exits the core, and the watchdog would then loop on it forever.
-		if conflicts := bindConflicts(xrayConfig, process.GetConfig()); len(conflicts) > 0 {
+		conflicts := bindConflicts(xrayConfig, process.GetConfig())
+		if len(conflicts) == 0 {
+			conflicts = unbindableSockets(xrayConfig, process.GetConfig())
+		}
+		if len(conflicts) > 0 {
 			refused := fmt.Sprintf("config refused: %s", conflicts[0])
 			for _, conflict := range conflicts {
 				logger.Error("xray config refused:", conflict.String())
@@ -1981,7 +1985,7 @@ func (s *XrayService) IsNeedRestartAndSetFalse() bool {
 func (s *XrayService) ApplyPendingRestart() {
 	reconcile := isNeedXrayReconcile.Swap(false)
 	pending := pendingXrayRestart.Swap(nil)
-	depleted := pendingXrayDepletionRestart.Swap(false) && s.IsXrayRunning()
+	depleted := pendingXraySessionDrop.Swap(false) && s.IsXrayRunning()
 	if pending == nil && !reconcile && !depleted {
 		return
 	}
@@ -1996,7 +2000,7 @@ func (s *XrayService) ApplyPendingRestart() {
 	if err := s.restartXrayFrom(false, origin, trigger, depleted); err != nil {
 		logger.Error("reconcile xray failed:", err)
 		if depleted {
-			pendingXrayDepletionRestart.Store(true)
+			pendingXraySessionDrop.Store(true)
 		}
 		if pending != nil {
 			pendingXrayRestart.CompareAndSwap(nil, pending)
