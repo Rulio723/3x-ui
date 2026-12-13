@@ -137,7 +137,6 @@
   },
   "pages": {
     "login": {
-      "hello": "你好",
       "title": "欢迎",
       "loginAgain": "登录时效已过，请重新登录",
       "toasts": {
@@ -2309,6 +2308,9 @@
         "targetStrategy": "目标解析策略",
         "modeRealDelay": "真实延迟",
         "testModeTooltip": "TCP: 快速 dial-only 探测。HTTP: 通过 xray 的完整请求。真实延迟: 含建立连接的总耗时。",
+        "bulkDelete": "删除所选",
+        "bulkDeleteTitle": "删除 {count} 个出站？",
+        "bulkDeleteStale": "出站列表已更改。请检查选择并再次确认。",
         "testAll": "全部测试",
         "httpStatus": "HTTP 状态",
         "breakdownConnect": "代理连接",
@@ -2759,7 +2761,9 @@
         "badTag": "无效的标签",
         "badVlessRoute": "请输入 0 到 65535 之间的单个数字"
       },
-      "dragToReorder": "拖动以重新排列 {name}"
+      "dragToReorder": "拖动以重新排列 {name}",
+      "dialerProxyPlaceholder": "输入客户端出站标签",
+      "dialerProxyHint": "请输入客户端最终配置中的确切出站标签。面板不会创建或验证该出站。留空可取消设置。不受支持的订阅格式或协议可能不会包含此选项。"
     },
     "sponsors": {
       "title": "赞助商",
