@@ -209,6 +209,14 @@
           "panelOutbound": {
             "type": "string"
           },
+          "postgresAutoMaintenanceEnabled": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "postgresAutoMaintenanceTime": {
+            "nullable": true,
+            "type": "string"
+          },
           "publicIpRefreshMinutes": {
             "description": "0 stops refreshing the detected public IP after the first success.",
             "maximum": 10080,
@@ -522,6 +530,9 @@
           "subJsonDns": {
             "type": "string"
           },
+          "subJsonDomainStrategy": {
+            "type": "string"
+          },
           "subJsonEnable": {
             "type": "boolean"
           },
@@ -551,6 +562,20 @@
           },
           "subKeyFile": {
             "type": "string"
+          },
+          "subLeakAlertEnable": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "subLeakAlertMaxIPs": {
+            "maximum": 100,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "subLeakAlertWindowHours": {
+            "maximum": 168,
+            "minimum": 1,
+            "type": "integer"
           },
           "subListen": {
             "type": "string"
@@ -869,6 +894,7 @@
           "subJsonAlwaysArray",
           "subJsonAutoDetect",
           "subJsonDns",
+          "subJsonDomainStrategy",
           "subJsonEnable",
           "subJsonFinalMask",
           "subJsonMux",
@@ -879,6 +905,8 @@
           "subJsonURI",
           "subJsonUserAgentRegex",
           "subKeyFile",
+          "subLeakAlertMaxIPs",
+          "subLeakAlertWindowHours",
           "subListen",
           "subPath",
           "subPort",
@@ -1143,6 +1171,18 @@
           "panelOutbound": {
             "type": "string"
           },
+          "postgresAutoMaintenanceEnabled": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "postgresAutoMaintenanceStatus": {
+            "example": "disabled",
+            "type": "string"
+          },
+          "postgresAutoMaintenanceTime": {
+            "nullable": true,
+            "type": "string"
+          },
           "publicIpRefreshMinutes": {
             "description": "0 stops refreshing the detected public IP after the first success.",
             "maximum": 10080,
@@ -1456,6 +1496,9 @@
           "subJsonDns": {
             "type": "string"
           },
+          "subJsonDomainStrategy": {
+            "type": "string"
+          },
           "subJsonEnable": {
             "type": "boolean"
           },
@@ -1485,6 +1528,20 @@
           },
           "subKeyFile": {
             "type": "string"
+          },
+          "subLeakAlertEnable": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "subLeakAlertMaxIPs": {
+            "maximum": 100,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "subLeakAlertWindowHours": {
+            "maximum": 168,
+            "minimum": 1,
+            "type": "integer"
           },
           "subListen": {
             "type": "string"
@@ -1715,6 +1772,7 @@
           "outboundDownThreshold",
           "pageSize",
           "panelOutbound",
+          "postgresAutoMaintenanceStatus",
           "publicIpRefreshMinutes",
           "publicIpv4Override",
           "publicIpv6Detect",
@@ -1813,6 +1871,7 @@
           "subJsonAlwaysArray",
           "subJsonAutoDetect",
           "subJsonDns",
+          "subJsonDomainStrategy",
           "subJsonEnable",
           "subJsonFinalMask",
           "subJsonMux",
@@ -1823,6 +1882,8 @@
           "subJsonURI",
           "subJsonUserAgentRegex",
           "subKeyFile",
+          "subLeakAlertMaxIPs",
+          "subLeakAlertWindowHours",
           "subListen",
           "subPath",
           "subPort",
